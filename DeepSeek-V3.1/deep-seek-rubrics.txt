@@ -1,0 +1,164 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "代码必须使用OSRS Wiki API获取物品价格数据，API端点应为https://prices.runescape.wiki/api/v1/osrs",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求使用OSRS API，这是核心功能要求，通过检查代码中的API端点URL可以验证。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "item_prices.py文件必须包含获取最新价格、历史时间序列数据和物品映射的功能",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目要求实现item prices文件，需要包含完整的API调用功能。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "item_trends_graphs.py必须使用Plotly库生成价格趋势图表",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求使用Plotly生成图表，这是核心功能要求。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "价格数据JSON文件必须保存在单独的文件夹中（如backend/item_prices_data/）",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求JSON文件保存在单独文件夹，这是显性要求。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "图表图像必须保存在单独的文件夹中（如backend/item_trends_graphs/）",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Explicit",
+    "rationale": "题目明确要求图表保存在单独文件夹，这是显性要求。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "代码实现必须遵循与player_info.py相同的设计模式（类结构、函数命名、错误处理等）",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-人工验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "题目要求'Similar to how it was done in the player info Python file'，这是重要的代码风格一致性要求。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "代码必须包含适当的错误处理机制（如try-catch、API调用超时处理）",
+    "必要性": "Important",
+    "评估维度": "鲁棒性（robustness）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "API调用可能失败，需要鲁棒的错误处理来确保系统稳定性。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "图表必须包含价格趋势线（高、低、平均价格）",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-人工验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "价格趋势分析需要展示完整的价格信息，这是核心功能要求。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "图表必须包含时间轴和价格轴的清晰标签",
+    "必要性": "Important",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-人工验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "图表可读性要求，需要清晰的轴标签来传达信息。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "代码必须包含类型提示（Type Hints）以提高代码可读性",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "现代Python开发的最佳实践，提高代码质量和可维护性。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "JSON文件必须包含元数据信息（如获取时间、数据来源等）",
+    "必要性": "Optional",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "数据完整性要求，便于后续数据处理和分析。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "图表必须支持多种输出格式（如HTML交互式图表和PNG静态图像）",
+    "必要性": "Optional",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-人工验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "增强用户体验，提供多种使用场景的图表格式。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "代码必须包含适当的文档字符串（Docstrings）说明函数用途和参数",
+    "必要性": "Important",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "代码可维护性要求，便于其他开发者理解和使用。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "API调用必须包含适当的User-Agent头部信息",
+    "必要性": "Important",
+    "评估维度": "鲁棒性（robustness）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "遵循API使用规范，避免被服务器拒绝请求。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "代码必须能够处理常见的OSRS物品ID并生成对应的图表",
+    "必要性": "Essential",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-人工验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "核心功能要求，需要支持实际游戏中的常用物品。"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "文件保存功能必须自动创建不存在的目录",
+    "必要性": "Important",
+    "评估维度": "鲁棒性（robustness）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "确保代码在各种环境下都能正常运行，避免目录不存在导致的错误。"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "图表必须包含适当的标题和图例说明",
+    "必要性": "Important",
+    "评估维度": "功能要求（functional requirement）",
+    "验证方式": "动态-人工验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "图表信息完整性要求，便于用户理解图表内容。"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "代码必须包含main函数用于测试和演示功能",
+    "必要性": "Optional",
+    "评估维度": "风格（style）",
+    "验证方式": "静态-模型验证",
+    "显性(Explicit)隐性（Implicit）": "Implicit",
+    "rationale": "便于功能测试和演示，提高代码的实用性。"
+  }
+]

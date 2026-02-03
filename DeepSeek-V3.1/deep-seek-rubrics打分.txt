@@ -1,0 +1,110 @@
+[
+  {
+    "rubric_id": "R01",
+    "rubric_content": "代码必须使用OSRS Wiki API获取物品价格数据，API端点应为 https://prices.runescape.wiki/api/v1/osrs",
+    "score": "1",
+    "rationale": "代码正确使用了OSRS Wiki API，base_url设置为https://prices.runescape.wiki/api/v1/osrs，包含latest、timeseries和mapping端点"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "item_prices.py文件必须包含获取最新价格、历史时间序列数据和物品映射的功能",
+    "score": "1",
+    "rationale": "item_prices.py包含get_latest_prices()、get_item_timeseries()和get_item_mapping()三个核心功能函数"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "item_trends_graphs.py必须使用Plotly库生成价格趋势图表",
+    "score": "1",
+    "rationale": "代码正确导入Plotly库，使用go.Scatter、make_subplots等函数创建交互式图表"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "价格数据JSON文件必须保存在单独的文件夹中（如backend/item_prices_data/）",
+    "score": "1",
+    "rationale": "代码在__init__中设置self.data_dir = 'backend/item_prices_data'，并使用os.makedirs创建文件夹"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "图表图像必须保存在单独的文件夹中（如backend/item_trends_graphs/）",
+    "score": "1",
+    "rationale": "代码设置self.graphs_dir = 'backend/item_trends_graphs'，并自动创建该文件夹"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "代码实现必须遵循与player_info.py相同的设计模式（类结构、函数命名、错误处理等）",
+    "score": "1",
+    "rationale": "代码采用类结构设计，函数命名规范，包含完整的错误处理，与player_info.py的设计模式一致"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "代码必须包含适当的错误处理机制（如try-catch、API调用超时处理）",
+    "score": "1",
+    "rationale": "所有API调用都包含try-catch块，设置timeout=30秒，并打印详细的错误信息"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "图表必须包含价格趋势线（高、低、平均价格）",
+    "score": "1",
+    "rationale": "create_price_trend_graph函数包含高、低、平均价格三条趋势线，使用不同颜色区分"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "图表必须包含时间轴和价格轴的清晰标签",
+    "score": "1",
+    "rationale": "图表使用update_xaxes和update_yaxes设置清晰的轴标签，包括'Date'和'Price (GP)'"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "代码必须包含类型提示（Type Hints）以提高代码可读性",
+    "score": "1",
+    "rationale": "所有函数都包含完整的类型提示，如Dict[str, Any], List[int], Optional等"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "JSON文件必须包含元数据信息（如获取时间、数据来源等）",
+    "score": "1",
+    "rationale": "save_prices_to_json和save_timeseries_to_json函数都添加了包含时间戳和来源的metadata"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "图表必须支持多种输出格式（如HTML交互式图表和PNG静态图像）",
+    "score": "1",
+    "rationale": "代码同时生成HTML交互式图表和PNG静态图像，使用pio.write_html和pio.write_image"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "代码必须包含适当的文档字符串（Docstrings）说明函数用途和参数",
+    "score": "1",
+    "rationale": "所有类和函数都包含详细的文档字符串，说明功能、参数和返回值"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "API调用必须包含适当的User-Agent头部信息",
+    "score": "1",
+    "rationale": "所有API调用都包含User-Agent头部：'OSRSTracker/1.0 (https://github.com/your-repo; contact@email.com)'"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "代码必须能够处理常见的OSRS物品ID并生成对应的图表",
+    "score": "1",
+    "rationale": "get_popular_items函数返回20个常见OSRS物品ID，generate_all_popular_graphs可批量生成图表"
+  },
+  {
+    "rubric_id": "R16",
+    "rubric_content": "文件保存功能必须自动创建不存在的目录",
+    "score": "1",
+    "rationale": "使用os.makedirs(self.data_dir, exist_ok=True)自动创建不存在的目录"
+  },
+  {
+    "rubric_id": "R17",
+    "rubric_content": "图表必须包含适当的标题和图例说明",
+    "score": "1",
+    "rationale": "图表包含标题、图例，使用update_layout设置完整的标题和legend配置"
+  },
+  {
+    "rubric_id": "R18",
+    "rubric_content": "代码必须包含main函数用于测试和演示功能",
+    "score": "1",
+    "rationale": "两个文件都包含main函数，可独立运行测试和演示功能"
+  }
+]
